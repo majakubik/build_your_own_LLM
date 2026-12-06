@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
@@ -819,3 +820,4 @@ discussions on GitHub.
 *Acknowledgements: the code is adapted from [nanochat](https://github.com/karpathy/nanochat) (MIT license, © Andrej
 Karpathy). Evaluation data comes from the GPT-3 arithmetic tasks, GSM8K, MAWPS and MBPP/MBPP+. Please
 cite them if you use them in your report.*
+
