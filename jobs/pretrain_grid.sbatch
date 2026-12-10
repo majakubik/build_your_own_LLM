@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=grid_v1
 #SBATCH --account=cs-433
-#SBATCH --partition=h100
+#SBATCH --partition=l40s
 #SBATCH --qos=academic
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:1
@@ -20,6 +20,7 @@ source "$SLURM_SUBMIT_DIR/.venv/bin/activate"
 set -u
 
 export NANOCHAT_BASE_DIR=/scratch/kubik/nanochat
+export DEVICE_BS=16   # L40S has 48 GB, 512-sequence batch unchanged, only split into more chunks
 
 echo "job ${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID} on $(hostname)"
 echo "commit: $(git rev-parse --short HEAD)"
