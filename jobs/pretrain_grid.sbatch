@@ -14,10 +14,10 @@
 set -eo pipefail
 
 cd "$SLURM_SUBMIT_DIR"
-source ~/cs433-dev/.venv/bin/activate
+source "$SLURM_SUBMIT_DIR/.venv/bin/activate"
 set -u
 
-export NANOCHAT_BASE_DIR=<SCRATCH_DIR_USED_BY_THE_DOWNLOAD_JOB>
+export NANOCHAT_BASE_DIR=/scratch/kubik/nanochat
 
 echo "job ${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID} on $(hostname)"
 echo "commit: $(git rev-parse --short HEAD)"
