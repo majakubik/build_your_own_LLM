@@ -1,6 +1,8 @@
 #!/bin/bash
 #SBATCH --job-name=grid_v1
-#SBATCH --partition=academic
+#SBATCH --account=cs-433
+#SBATCH --partition=h100
+#SBATCH --qos=academic
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
