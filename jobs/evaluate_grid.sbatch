@@ -7,7 +7,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=46G
-#SBATCH --time=03:00:00
+#SBATCH --time=04:00:00
 #SBATCH --output=logs/%x_%j.log
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=maja.kubik@epfl.ch
