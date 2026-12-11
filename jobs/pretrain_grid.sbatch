@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=grid_v1
+#SBATCH --job-name=grid_v2
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
@@ -7,7 +7,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=46G
-#SBATCH --time=02:00:00
+#SBATCH --time=04:00:00
 #SBATCH --output=logs/%x_%A_%a.log
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=maja.kubik@epfl.ch

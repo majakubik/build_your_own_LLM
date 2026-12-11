@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=eval_grid_v1
+#SBATCH --job-name=eval_grid_v2
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
@@ -24,7 +24,7 @@ export NANOCHAT_BASE_DIR=/scratch/kubik/nanochat
 echo "commit: $(git rev-parse --short HEAD)"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
-python -m scripts.evaluate_grid --tag-prefix grid_v1
+python -u -m scripts.evaluate_grid --tag-prefix grid_v2
 
-mkdir -p ~/cs433-results/grid_v1
-cp "$NANOCHAT_BASE_DIR/results/grid_v1_bpb.csv" ~/cs433-results/grid_v1/
+mkdir -p ~/cs433-results/grid_v2
+cp "$NANOCHAT_BASE_DIR/results/grid_v2_bpb.csv" ~/cs433-results/grid_v2/

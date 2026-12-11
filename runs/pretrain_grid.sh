@@ -21,19 +21,17 @@ depth="${depths[$((task_id / 10))]}"
 mix_id=$((task_id % 10))
 read -r web math code <<< "${mixtures[$mix_id]}"
 
-python -m scripts.base_train_grid \
+python -m scripts.base_train \
     --depth="$depth" \
     --max-seq-len=1024 \
     --window-pattern=L \
     --mixture="fineweb:$web,finemath:$math,codeparrot:$code" \
     --batch-size=512 \
     --device-batch-size="${DEVICE_BS:-32}" \
-    --num-iterations=129 \
-    --warmup-steps=20 \
+    --num-iterations=515 \
     --warmdown-ratio=0 \
-    --constant-weight-decay \
-    --save-every=26 \
+    --save-every=103 \
     --eval-every=-1 \
     --sample-every=-1 \
-    --model-tag="grid_v1_d${depth}_m${mix_id}"
+    --model-tag="grid_v2_d${depth}_m${mix_id}"
     
