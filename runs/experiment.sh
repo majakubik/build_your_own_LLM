@@ -40,7 +40,7 @@ fi
 # SFT: baseline recipe for now (to be tuned)
 $LAUNCH scripts.chat_sft $SEP \
     --model-tag=$TAG --output-tag=$SFT_TAG \
-    --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1" \
+    --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:0.5" \
     --device-batch-size=32 --val-every=0 --save-every=25 --run=$WANDB_RUN
 
 $LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json
