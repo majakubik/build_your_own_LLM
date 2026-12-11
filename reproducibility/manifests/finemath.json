@@ -1,0 +1,97 @@
+{
+  "name": "finemath",
+  "kind": "pretrain",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "finemath",
+    "num_shards": 5
+  },
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/0.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/1.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/2.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/3.parquet",
+      "sha256": null
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/4.parquet",
+      "sha256": null
+    }
+  ],
+  "counts": {
+    "raw": 523400,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 2,
+    "train": 521398,
+    "val": 2000
+  },
+  "train_chars": 2616340842,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 2,
+    "examples": [
+      {
+        "eval_items": [
+          "arithmetic/1dc-1483"
+        ],
+        "text": "# Visual to text codingLesson 2: Calculator\n\nYears 5-6; 7-8\n\n### Cross-curricular approach...\n\nThis lesson can be used by Mathematics teachers keen to include programming and logical thinking as part "
+      },
+      {
+        "eval_items": [
+          "python_math/5iSfH79XU0fJS5xK"
+        ],
+        "text": "Door #1\nDoor #2\nDoor #3\nDoor #4\nDoor #5\n100\n\nKeith grew 33 pumpkins. Sandy grew 43 pumpkins. How many cantaloupes do they have combined?\n\nWhat is 76 pumpkins.\n\n100\nThere were 135 pencils in the cup at"
+      }
+    ]
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train/part_00000.parquet",
+      "bytes": 518507496,
+      "content_sha256": "be1d38c2bc55df48960eebd7ea57f121d96b6f27b5bed571f9859d4d5ae94536"
+    },
+    {
+      "file": "train/part_00001.parquet",
+      "bytes": 516241133,
+      "content_sha256": "4337e63e0bd50fb73d03ef857a73c384d9b80e48234505a43193f87685533e47"
+    },
+    {
+      "file": "train/part_00002.parquet",
+      "bytes": 310721517,
+      "content_sha256": "383d784e32462fa887f7f04272a62309076153865516eb4609cddfc2d6bab93c"
+    },
+    {
+      "file": "val/part_00000.parquet",
+      "bytes": 4936127,
+      "content_sha256": "cf6f19171e26b5d408290ccbeff6fd50433e8300872288471ce430fa20558d4d"
+    }
+  ],
+  "fingerprint": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+  "built_at": "2026-12-09T22:17:42+00:00"
+}
