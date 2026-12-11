@@ -1,0 +1,100 @@
+{
+  "team": "majapierrerafael",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining, 40% of tokens (Python code). All 10 shards of the catalog export. Passes over the data: between 1 and 2."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 12
+      },
+      "train_docs": 1254148,
+      "contaminated_removed": 12,
+      "data_flops": 0.0,
+      "how_used": "Pretraining, 50% of tokens (math web pages). 12 shards so the long run repeats it little. Passes over the data: between 1 and 2."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining, 10% of tokens (general web text, kept for language/chat ability). Passes over the data: less than 1."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, 4 epochs (grade-school math word problems, with calculator tool calls)."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT, 8 epochs (Python programming problems)."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, first 50% of the shuffled source (~117K problems), 1 pass. Chosen among 3 SFT variants on the public validation suite: math family 10.6% -> 29.2%."
+    },
+    {
+      "name": "smoltalk",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 23000
+      },
+      "train_docs": 23000,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT, 23K general chat conversations, 1 epoch (keeps the chat format)."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 200000
+      },
+      "train_docs": 200000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, 200K problems with Python solutions, 1 epoch."
+    }
+  ],
+  "notes": "All data from the course catalog, built with the standard pipeline (exact dedup, decontamination against the evaluation suites, seeded train/val splits); no synthetic data, no model-based filtering (data_flops = 0). Pretraining mixture fineweb/finemath/codeparrot = 0.1/0.5/0.4, chosen with a fitted data-mixture scaling law (additive law, Shukor et al.): 20 exploratory runs (d4 and d6, 10 mixtures, 210M tokens each, constant LR, a checkpoint every 100 steps), loss measured on held-out math/code text (val splits of gsm8k, tinygsm, mbpp, never trained on). Fit error 0.9%, leave-one-mixture-out ~1% inside the tested range; optimum 0.10/0.49/0.41, confirmed by a d6 run on the predicted mixture (best of all runs). Exploratory runs are not part of the submitted checkpoint (README 5.4). Final model: d14, ~2.45B pretraining tokens, total 2.91e18 FLOPs.",
+  "data_flops": 0.0
+}
