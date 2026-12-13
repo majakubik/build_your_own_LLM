@@ -7,7 +7,7 @@ export OMP_NUM_THREADS=1
 
 # stops if script ran outside the array without setting an index
 task_id="${SLURM_ARRAY_TASK_ID:?Run this script as a Slurm array task}"
-depths=(4 6)
+depths=(4 6 8 12)
 
 # [FineWeb, FineMath, CodeParrot]
 mixtures=(
