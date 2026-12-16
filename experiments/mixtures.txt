@@ -1,0 +1,11 @@
+# name  mixture (fineweb, finemath, codeparrot)
+m01 fineweb:0.8,finemath:0.1,codeparrot:0.1
+m02 fineweb:0.6,finemath:0.2,codeparrot:0.2
+m03 fineweb:0.4,finemath:0.3,codeparrot:0.3
+m04 fineweb:0.2,finemath:0.4,codeparrot:0.4
+m05 fineweb:0.5,finemath:0.4,codeparrot:0.1
+m06 fineweb:0.5,finemath:0.1,codeparrot:0.4
+m07 fineweb:0.2,finemath:0.7,codeparrot:0.1
+m08 fineweb:0.2,finemath:0.1,codeparrot:0.7
+m09 fineweb:0.34,finemath:0.33,codeparrot:0.33
+m10 fineweb:0.1,finemath:0.45,codeparrot:0.45
