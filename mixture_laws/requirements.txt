@@ -1,0 +1,7 @@
+ipykernel
+matplotlib
+jax
+joblib
+pandas
+scipy
+scalefit @ git+https://github.com/apple/ml-scalefit@eb7da16ff7331454177fd826ffb02e5a84ff74ac
