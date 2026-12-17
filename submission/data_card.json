@@ -68,7 +68,7 @@
       "train_docs": 233209,
       "contaminated_removed": 0,
       "data_flops": 0.0,
-      "how_used": "SFT, first 50% of the shuffled source (~117K problems), 1 pass. Chosen among 3 SFT variants on the public validation suite: math family 10.6% -> 29.2%."
+      "how_used": "SFT, first 50% of the shuffled source (~117K problems), 1 pass. Chosen among 4 SFT variants on the public validation suite: math family 10.6% -> 29.2%."
     },
     {
       "name": "smoltalk",
@@ -95,6 +95,6 @@
       "how_used": "SFT, 200K problems with Python solutions, 1 epoch."
     }
   ],
-  "notes": "All data from the course catalog, built with the standard pipeline (exact dedup, decontamination against the evaluation suites, seeded train/val splits); no synthetic data, no model-based filtering (data_flops = 0). Pretraining mixture fineweb/finemath/codeparrot = 0.1/0.5/0.4, chosen with a fitted data-mixture scaling law (additive law, Shukor et al.): 20 exploratory runs (d4 and d6, 10 mixtures, 210M tokens each, constant LR, a checkpoint every 100 steps), loss measured on held-out math/code text (val splits of gsm8k, tinygsm, mbpp, never trained on). Fit error 0.9%, leave-one-mixture-out ~1% inside the tested range; optimum 0.10/0.49/0.41, confirmed by a d6 run on the predicted mixture (best of all runs). Exploratory runs are not part of the submitted checkpoint (README 5.4). Final model: d14, ~2.45B pretraining tokens, total 2.91e18 FLOPs.",
+  "notes": "All data from the course catalog, built with the standard pipeline (exact dedup, decontamination against the evaluation suites, seeded train/val splits); no synthetic data, no model-based filtering (data_flops = 0). Pretraining mixture fineweb/finemath/codeparrot = 0.1/0.5/0.4, chosen before the final run with an additive data-mixture scaling law (Shukor et al.) fitted on the first 17 runs of a small sweep (d4 and d6, 210M tokens per run, constant LR, a checkpoint every 100 steps), with the loss measured on held-out math/code text (val splits of gsm8k, tinygsm, mbpp, never trained on). Fit error 0.91%, mean leave-one-mixture-out error 1.47% (max 4.66%); optimum inside the tested range 0.10/0.50/0.40. A d6 run on this mixture reached 1.138 bpb against 1.117 predicted (1.9% error), the lowest of the d6 runs finished at that time. Completing the sweep to 20 runs after the choice moved the optimum only to 0.10/0.49/0.41. Exploratory runs are not part of the submitted checkpoint. Final model: d14, 2.45B pretraining tokens, SFT with gsm8k:4, mbpp:8, tinygsm:1, smoltalk:1, metamathqa:0.5, total 2.910e18 FLOPs (97.0% of B).",
   "data_flops": 0.0
 }
