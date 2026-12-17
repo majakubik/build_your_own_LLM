@@ -95,7 +95,7 @@ where N is the number of parameters, D the number of training tokens, and h_i th
 
 We chose the mixture with the first fit, then checked it with a d6 run that is in neither fit. That run reached
 1.138 bpb, against 1.117 predicted (1.9% error). It is practically tied with the best d6 run of the full sweep
-(0.1 / 0.45 / 0.45, also 1.138), so the optimum is flat. The first fit is in
+(0.1 / 0.45 / 0.45, 1.137), so the optimum is flat. The first fit is in
 [`fit_law.ipynb`](experiments/fit_law.ipynb) (data in `results.csv`), the refit in
 [`fit_law_refit.ipynb`](experiments/fit_law_refit.ipynb) (data in `results_refit.csv`).
 
