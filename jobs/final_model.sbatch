@@ -8,7 +8,9 @@
 #SBATCH --time=12:00:00
 #SBATCH --job-name=final
 #SBATCH --output=slurm_logs/%x_%j.out
-cd /scratch/$USER/CS433-project-build-your-own-llm-main
+# Trains and packages the final model (~7 h on one L40S). Submit from the repo root:
+#   mkdir -p slurm_logs && sbatch jobs/final_model.sbatch
+cd "$SLURM_SUBMIT_DIR"
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat
 export UV_CACHE_DIR=/scratch/$USER/uv-cache
 export PATH=$HOME/.local/bin:$PATH

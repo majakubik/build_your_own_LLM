@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Team majapierrerafael: final recipe (based on runs/baseline.sh).
+# Team majarafael: final recipe (based on runs/baseline.sh).
 #   data: fineweb + finemath + codeparrot (configs/data/final_math_code.json)
 #   pretraining mixture: chosen by our fitted mixture scaling law (experiments/fit_law.ipynb)
 #   -> pretrain -> SFT -> official evaluation -> submission
@@ -37,7 +37,7 @@ $LAUNCH scripts.base_train $SEP \
     --model-tag=$TAG --run=$WANDB_RUN
 fi
 
-# SFT: baseline recipe for now (to be tuned)
+# SFT: best of the four mixtures we compared on the validation suite (see results/)
 $LAUNCH scripts.chat_sft $SEP \
     --model-tag=$TAG --output-tag=$SFT_TAG \
     --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:0.5" \

@@ -1,14 +1,14 @@
 #!/bin/bash
 # Mixture sweep: every mixture in ${MIXFILE:-experiments/mixtures.txt} x every depth. Run from the project root.
-#   bash experiments/sweep.sh                               # defaults: d6 and d8, 1600 steps
+#   bash experiments/sweep.sh                               # defaults: d4 and d6, 800 steps (our sweep)
 #   DEPTHS="4" STEPS=50 SAVE=25 bash experiments/sweep.sh   # quick test
 set -eo pipefail
 export OMP_NUM_THREADS=1
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 source .venv/bin/activate
-DEPTHS="${DEPTHS:-6 8}"
-STEPS="${STEPS:-1600}"     # 1600 steps x 262K tokens ~ 420M tokens per run
-SAVE="${SAVE:-200}"        # one checkpoint (= one data point) every SAVE steps
+DEPTHS="${DEPTHS:-4 6}"
+STEPS="${STEPS:-800}"      # 800 steps x 262K tokens ~ 210M tokens per run
+SAVE="${SAVE:-100}"        # one checkpoint (= one data point) every SAVE steps
 mkdir -p experiments/logs
 
 while read -r -u 3 NAME MIX; do
